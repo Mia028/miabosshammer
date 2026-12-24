@@ -872,7 +872,7 @@ section { padding: 96px 0; position: relative; }
 /* ============ FOOTER ============ */
 footer { background: var(--bg); border-top: 1px solid var(--line); padding: 70px 0 40px; }
 .footer-grid {
-  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  display: grid; grid-template-columns: 1.4fr 0.9fr 1fr 0.9fr 1.2fr;
   gap: 50px; margin-bottom: 56px;
 }
 .footer-brand p { font-size: 13.5px; color: var(--muted); line-height: 1.8; margin-top: 16px; max-width: 30ch; }
@@ -991,3 +991,40 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 70px
     transition: transform .3s var(--ease);
   }
   .hv-overlay:hover svg { transform: scale(1.08); }
+
+/* ============ GUIDE / ARTICLE PAGES ============ */
+.guide-article { padding: 40px 0 10px; }
+.guide-body { max-width: 760px; margin: 0 auto; }
+.guide-body h2 {
+  font-family: var(--serif); font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 600; color: var(--ink); margin: 52px 0 18px; line-height: 1.2;
+}
+.guide-body h2:first-child { margin-top: 0; }
+.guide-body h3 {
+  font-family: var(--sans); font-size: 18px; font-weight: 600;
+  color: var(--ink); margin: 34px 0 12px;
+}
+.guide-body p { font-size: 16px; line-height: 1.9; color: var(--muted); margin: 0 0 18px; }
+.guide-body p strong, .guide-body li strong { color: var(--ink); font-weight: 600; }
+.guide-body ul, .guide-body ol { margin: 0 0 22px; padding-left: 22px; }
+.guide-body li { font-size: 16px; line-height: 1.85; color: var(--muted); margin-bottom: 8px; }
+.guide-body li::marker { color: var(--rose); }
+.guide-body a { color: var(--rose); text-decoration: underline; text-underline-offset: 3px; }
+.guide-body a:hover { color: var(--rose-deep); }
+.guide-callout {
+  border: 1px solid var(--line); border-left: 3px solid var(--rose);
+  border-radius: 10px; padding: 22px 26px; margin: 30px 0;
+  background: rgba(242, 234, 227, 0.03);
+}
+.guide-callout p { margin: 0; font-size: 15.5px; }
+.guide-meta { font-size: 13px; color: var(--muted); letter-spacing: .04em; margin-bottom: 26px; }
+.guide-toc { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 8px; }
+.guide-toc a {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
+  transition: all .25s;
+}
+.guide-toc a:hover { border-color: var(--rose); color: var(--rose); }
+@media (max-width: 720px) {
+  .guide-article { padding-top: 24px; }
+}
