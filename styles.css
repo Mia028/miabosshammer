@@ -930,12 +930,17 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 70px
 }
 @media (max-width: 720px) {
   section { padding: 72px 0; }
-  .page-hero { padding: 150px 0 60px; }
-  .hero { padding: 96px 0 56px; min-height: auto; }
-  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
-  .hero-video { width: min(320px, 80vw); margin: 0 auto; }
+  .page-hero { padding: 130px 0 52px; }
+  .hero { padding: 64px 0 44px; min-height: auto; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 30px; }
+  .eyebrow { margin-bottom: 16px; padding: 8px 14px; }
+  .hero h1 { margin-bottom: 18px; }
+  .hero .lead { font-size: 16px; margin-bottom: 26px; }
+  .hero-actions { gap: 12px; }
+  .btn-primary, .btn-secondary { padding: 14px 26px; }
+  .hero-video { width: min(300px, 78vw); margin: 0 auto; }
   .hv-frame { max-height: none; }
-  .hv-topline { font-size: 24px; margin-bottom: 18px; }
+  .hv-topline { font-size: 22px; margin-bottom: 16px; }
   .scroll-hint { display: none; }
   .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
   .hero-stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 8px; margin: 0; }
