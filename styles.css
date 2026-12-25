@@ -197,7 +197,8 @@ nav .wrap {
 }
 .btn-secondary:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-3px); }
 
-.hero-video { position: relative; width: min(640px, 44vw); margin-left: auto; }
+.hero-video { position: relative; width: min(640px, 44vw); margin-left: auto; display: flex; flex-direction: column; }
+.hero-video .hv-topline { flex: 0 0 auto; }
 .hero-video .hv-frame {
   position: relative;
   aspect-ratio: 9/16;
@@ -247,11 +248,13 @@ nav .wrap {
   grid-column: 1 / -1;
 }
 .hv-topline {
-  margin: 0 0 24px 0;
+  margin: 0 0 26px 0;
   text-align: center;
   font-family: var(--serif); font-style: italic;
-  font-size: clamp(22px, 2.4vw, 32px);
-  color: var(--ink); line-height: 1.4;
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 600;
+  color: var(--ink); line-height: 1.35;
+  text-shadow: 0 2px 30px rgba(0,0,0,.6);
 }
 .hv-topline em {
   font-style: italic;
@@ -1027,4 +1030,9 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 70px
 .guide-toc a:hover { border-color: var(--rose); color: var(--rose); }
 @media (max-width: 720px) {
   .guide-article { padding-top: 24px; }
+}
+
+/* Gradient-text fallback for older browsers */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hv-topline em, .hero h1 em, .section-title em, .bigtype .grad-text, .bigtype .grad-text-2 { color: var(--rose); }
 }
