@@ -198,10 +198,13 @@
   }
 
   // Hero: cinematic exit on scroll
-  gsap.to(".hero-copy", {
-    yPercent: -22, opacity: 0, ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-  });
+  gsap.fromTo(".hero-copy",
+    { yPercent: 0, opacity: 1 },
+    {
+      yPercent: -18, opacity: 0, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "+=550", scrub: true }
+    }
+  );
   gsap.to(".hero-photo-wrap", {
     y: 100, scale: 1.05, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
