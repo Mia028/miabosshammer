@@ -205,6 +205,10 @@
       scrollTrigger: { trigger: ".hero", start: "top top", end: "+=550", scrub: true }
     }
   );
+  gsap.to(".hero-video", {
+    yPercent: -14, opacity: 0, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "+=550", scrub: true }
+  });
   gsap.to(".hero-photo-wrap", {
     y: 100, scale: 1.05, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
