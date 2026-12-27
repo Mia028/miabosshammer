@@ -122,6 +122,28 @@
   var success = document.getElementById("formSuccess");
   if (!form) return;
 
+  // Paket-Vorauswahl über ?paket= (von den Paketkarten auf leistungen.html)
+  var paketMap = {
+    "single":       { label: "Single Video (109 €)",            chips: ["UGC Videos (Reels/TikTok)"] },
+    "ads":          { label: "Ads-Paket (93 € pro Video)",       chips: ["UGC Videos (Reels/TikTok)", "Ads / Performance Content"] },
+    "abo-starter":  { label: "Content-Abo Starter (80 € pro Video, 160 €/Monat)", chips: ["On-Going Abo"] },
+    "abo":          { label: "Content-Abo (75 € pro Video, 300 €/Monat)",        chips: ["On-Going Abo"] }
+  };
+  var paketKey = new URLSearchParams(window.location.search).get("paket");
+  var paketEl = document.getElementById("selectedPackage");
+  if (paketKey && paketMap[paketKey]) {
+    var p = paketMap[paketKey];
+    if (paketEl) paketEl.value = p.label;
+    p.chips.forEach(function (v) {
+      var cb = form.querySelector('input[name="interest"][value="' + v + '"]');
+      if (cb) cb.checked = true;
+    });
+    var msgEl = document.getElementById("message");
+    if (msgEl && !msgEl.value.trim()) {
+      msgEl.value = "Ich interessiere mich für: " + p.label;
+    }
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     err.style.display = "none";
@@ -156,6 +178,7 @@
       "Firma / Brand": companyEl.value || "—",
       "E-Mail": email,
       "Gewünschte Inhalte": interests.join(", "),
+      "Gewähltes Paket": (paketEl && paketEl.value) ? paketEl.value : "—",
       "Nachricht": message || "—"
     };
 
