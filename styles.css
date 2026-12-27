@@ -542,7 +542,7 @@ section { padding: 96px 0; position: relative; }
 
 /* ============ PACKAGES ============ */
 .packages-section { background: var(--bg); }
-.packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+.packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; align-items: stretch; }
 .package-card {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 40px 34px;
