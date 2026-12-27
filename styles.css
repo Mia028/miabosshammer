@@ -836,23 +836,6 @@ section { padding: 96px 0; position: relative; }
 .value-card h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin: 0 0 10px 0; }
 .value-card p { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; }
 
-/* ============ BTS GRID ============ */
-.bts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.bts-grid figure {
-  margin: 0; border-radius: var(--radius); overflow: hidden;
-  border: 1px solid var(--line); background: #0E0B0D;
-  aspect-ratio: 4/5; position: relative;
-}
-.bts-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
-.bts-grid figure:hover img { transform: scale(1.06); }
-.bts-grid figcaption {
-  position: absolute; left: 12px; bottom: 12px;
-  background: rgba(14,11,13,.75); color: var(--ink);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase;
-  padding: 6px 12px; border-radius: 999px;
-}
-
 /* ============ STATS BAR ============ */
 .stats-bar {
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -918,7 +901,6 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 70px
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .work-grid { grid-template-columns: repeat(2, 1fr); }
   .addons-grid { grid-template-columns: repeat(2, 1fr); }
-  .bts-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 860px) {
   .nav-links { display: none; }
@@ -948,7 +930,6 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 70px
   .hero-stat { padding-right: 24px; margin-right: 24px; }
   .hero-stat .num { font-size: 26px; }
   .format-grid, .packages-grid, .process-grid, .value-grid, .addons-grid { grid-template-columns: 1fr; }
-  .bts-grid { grid-template-columns: repeat(2, 1fr); }
   .stats-bar .wrap { grid-template-columns: 1fr 1fr; }
   .stat-item { border-bottom: 1px solid var(--line); }
   .stat-item:nth-child(n+3) { border-bottom: 0; }
@@ -963,7 +944,6 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 70px
   .video-meta .v-title { font-size: 11.5px; }
   .work-more { font-size: 10px; padding: 14px; }
   .work-more .plus { font-size: 26px; }
-  .bts-grid figure { aspect-ratio: 1/1; }
   .footer-grid { grid-template-columns: 1fr; gap: 36px; }
   .wrap { padding: 0 22px; }
 }
