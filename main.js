@@ -205,6 +205,56 @@
       err.style.display = "block";
     });
   });
+
+  // Horizontal portfolio scroll — native swipe/drag + arrow buttons
+  var hsVp = document.getElementById("hsViewport");
+  var hsTrack = document.getElementById("hsTrack");
+  if (hsVp && hsTrack) {
+    var firstCard = hsTrack.querySelector(".video-card");
+    var hsStep = function () { return firstCard ? firstCard.offsetWidth + 22 : hsVp.clientWidth * 0.8; };
+    var hsPrev = document.getElementById("hsPrev");
+    var hsNext = document.getElementById("hsNext");
+
+    function hsScrollBy(dir) {
+      hsVp.scrollBy({ left: dir * hsStep(), behavior: "smooth" });
+    }
+    if (hsPrev) hsPrev.addEventListener("click", function () { hsScrollBy(-1); });
+    if (hsNext) hsNext.addEventListener("click", function () { hsScrollBy(1); });
+
+    // Mouse drag-to-scroll for pointer devices (touch uses native swipe)
+    var hsDragging = false, hsStartX = 0, hsStartScroll = 0, hsMoved = false;
+    hsVp.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;
+      if (e.target.closest("video, a, button, input, textarea, select")) return;
+      hsDragging = true; hsMoved = false;
+      hsStartX = e.clientX; hsStartScroll = hsVp.scrollLeft;
+      hsVp.classList.add("hs-dragging");
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!hsDragging) return;
+      var dx = e.clientX - hsStartX;
+      if (Math.abs(dx) > 6) hsMoved = true;
+      hsVp.scrollLeft = hsStartScroll - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      hsDragging = false;
+      hsVp.classList.remove("hs-dragging");
+    });
+    hsVp.addEventListener("click", function (e) {
+      if (hsMoved) { e.preventDefault(); e.stopPropagation(); hsMoved = false; }
+    }, true);
+
+    // Disable arrows at the edges
+    function hsUpdateArrows() {
+      if (!hsPrev || !hsNext) return;
+      var max = hsVp.scrollWidth - hsVp.clientWidth;
+      hsPrev.classList.toggle("is-disabled", hsVp.scrollLeft <= 8);
+      hsNext.classList.toggle("is-disabled", hsVp.scrollLeft >= max - 8);
+    }
+    hsVp.addEventListener("scroll", hsUpdateArrows, { passive: true });
+    window.addEventListener("resize", hsUpdateArrows);
+    hsUpdateArrows();
+  }
 })();
 (function () {
   if (!window.gsap || !window.ScrollTrigger) return;
@@ -244,45 +294,6 @@
     y: -120, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
   });
-
-  // Horizontal portfolio scroll — Apple style, desktop only
-  var vp = document.getElementById("hsViewport");
-  var track = document.getElementById("hsTrack");
-  if (vp && track) {
-    gsap.matchMedia().add("(min-width: 861px)", function () {
-      vp.classList.add("hs-locked");
-      var dist = function () { return Math.max(track.scrollWidth - vp.clientWidth, 0); }
-      var tween = gsap.to(track, {
-        x: function () { return -dist() * 2.4; },
-        ease: "none",
-        scrollTrigger: {
-          trigger: vp,
-          start: "center center",
-          end: function () { return "+=" + dist() * 2.4; },
-          pin: vp,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
-        }
-      });
-
-      // Cards rotate in 3D as they enter — the Apple product-page feel
-      gsap.utils.toArray("#hsTrack > *").forEach(function (card) {
-        gsap.fromTo(card,
-          { rotationY: -8, opacity: 0.45, z: -70 },
-          {
-            rotationY: 0, opacity: 1, z: 0, ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              containerAnimation: tween,
-              start: "left right",
-              end: "left 30%",
-              scrub: true
-            }
-          });
-      });
-    });
-  }
 
   // Big cinematic type — scrub scale/focus
   var bt = document.getElementById("bigtype");
