@@ -38,12 +38,17 @@
   var navToggle = document.querySelector(".nav-toggle");
   var navLinks = document.querySelector(".nav-links");
   if (navToggle && navLinks) {
+    var navEl = document.querySelector("nav");
     navToggle.addEventListener("click", function () {
       var open = navLinks.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", open);
+      if (navEl) navEl.classList.toggle("menu-open", open);
     });
     navLinks.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") navLinks.classList.remove("open");
+      if (e.target.tagName === "A") {
+        navLinks.classList.remove("open");
+        if (navEl) navEl.classList.remove("menu-open");
+      }
     });
   }
 
